@@ -15,6 +15,11 @@ export function getGradient(name) {
     return gradients[hash % gradients.length];
 }
 
+export function getDestinationImage(destination, width = 800, height = 400) {
+    const query = encodeURIComponent(destination.trim());
+    return `/api/images/destination?q=${query}&w=${width}&h=${height}`;
+}
+
 export function formatCurrency(value) {
     return new Intl.NumberFormat('pt-BR', {
         style: 'currency',

@@ -3,7 +3,7 @@ import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import api from '../services/api';
-import { getGradient, formatCurrency } from '../utils/helpers';
+import { getGradient, getDestinationImage, formatCurrency } from '../utils/helpers';
 import './Result.css';
 
 export default function Result() {
@@ -83,6 +83,12 @@ export default function Result() {
 
             {/* Banner */}
             <div className="result-banner" style={{ background: getGradient(itinerary.destination || destination) }}>
+                <img
+                    className="result-banner__img"
+                    src={getDestinationImage(itinerary.destination || destination, 1200, 400)}
+                    alt={itinerary.destination || destination}
+                    loading="lazy"
+                />
                 <div className="result-banner__overlay" />
                 <div className="result-banner__content">
                     <div className="result-banner__badges">

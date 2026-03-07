@@ -1,5 +1,5 @@
 const express = require('express');
-const { GoogleGenerativeAI } = require('@google/generative-ai');
+const OpenAI = require('openai');
 const db = require('../db');
 const authMiddleware = require('../middleware/auth');
 
@@ -8,7 +8,7 @@ const router = express.Router();
 // All routes require authentication
 router.use(authMiddleware);
 
-// POST /api/trips/generate — generate itinerary via Gemini (does NOT save)
+// POST /api/trips/generate — generate itinerary via ChatGPT (does NOT save)
 router.post('/generate', async (req, res) => {
     try {
         const { destination, days, budgetMin, budgetMax, budgetLabel } = req.body;
@@ -17,19 +17,11 @@ router.post('/generate', async (req, res) => {
             return res.status(400).json({ error: 'Destino e número de dias são obrigatórios.' });
         }
 
-        if (!process.env.GEMINI_API_KEY) {
-            return res.status(500).json({ error: 'GEMINI_API_KEY não configurada no servidor.' });
+        if (!process.env.OPENAI_API_KEY) {
+            return res.status(500).json({ error: 'OPENAI_API_KEY não configurada no servidor.' });
         }
 
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({
-            model: 'gemini-2.0-flash',
-            generationConfig: {
-                responseMimeType: 'application/json',
-                temperature: 0.8,
-                maxOutputTokens: 8192,
-            },
-        });
+        const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
         const prompt = `Você é um especialista em viagens. Gere um roteiro de viagem detalhado em português brasileiro.
 
@@ -71,15 +63,25 @@ Retorne SOMENTE um objeto JSON válido no seguinte formato exato:
   ]
 }`;
 
-        const result = await model.generateContent(prompt);
-        const responseText = result.response.text();
+        const completion = await openai.chat.completions.create({
+            model: 'gpt-4o-mini',
+            messages: [
+                { role: 'system', content: 'Você é um especialista em viagens. Responda sempre em JSON válido.' },
+                { role: 'user', content: prompt },
+            ],
+            response_format: { type: 'json_object' },
+            temperature: 0.8,
+            max_tokens: 8192,
+        });
+
+        const responseText = completion.choices[0].message.content;
         const itinerary = JSON.parse(responseText);
 
         res.json({ itinerary });
     } catch (err) {
         console.error('Generate error:', err);
-        if (err.message?.includes('quota')) {
-            return res.status(429).json({ error: 'Cota da API Gemini excedida.' });
+        if (err.status === 429 || err.message?.includes('rate limit')) {
+            return res.status(429).json({ error: 'Cota da API OpenAI excedida.' });
         }
         res.status(500).json({ error: 'Erro ao gerar roteiro. Tente novamente.' });
     }

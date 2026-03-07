@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import api from '../services/api';
-import { getGradient, formatCurrency, formatDate } from '../utils/helpers';
+import { getGradient, getDestinationImage, formatCurrency, formatDate } from '../utils/helpers';
 import './Trips.css';
 
 export default function Trips() {
@@ -142,10 +142,12 @@ export default function Trips() {
                         {filteredTrips.map(trip => (
                             <div key={trip.id} className="trip-card">
                                 <div className="trip-card__thumb" style={{ background: getGradient(trip.destination) }}>
-                                    <svg className="trip-card__thumb-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                                        <circle cx="12" cy="10" r="3" />
-                                    </svg>
+                                    <img
+                                        className="trip-card__thumb-img"
+                                        src={getDestinationImage(trip.destination, 600, 400)}
+                                        alt={trip.destination}
+                                        loading="lazy"
+                                    />
                                     {trip.is_active === 1 && (
                                         <span className="trip-card__active-badge">ITINERÁRIO ATIVO</span>
                                     )}
