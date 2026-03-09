@@ -104,3 +104,83 @@
 .auth-card__link a:hover {
     color: var(--teal);
 }
+
+.auth-card__forgot {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.auth-card__forgot a {
+    font-size: 13px;
+    color: var(--text-gray);
+    transition: color 0.2s;
+}
+
+.auth-card__forgot a:hover {
+    color: var(--teal);
+}
+
+.auth-card__subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-gray);
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.auth-card__info {
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #f0fdf4;
+    border-radius: 12px;
+    border: 1px solid #bbf7d0;
+}
+
+.auth-card__info-icon {
+    color: #16a34a;
+    margin-bottom: 12px;
+}
+
+.auth-card__info-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.auth-card__info-text {
+    font-size: 13px;
+    color: var(--text-gray);
+    line-height: 1.5;
+}
+
+.auth-card__reset-link {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #bbf7d0;
+}
+
+.auth-card__reset-link-label {
+    font-size: 12px;
+    color: var(--text-gray);
+    margin-bottom: 8px;
+}
+
+.auth-card__reset-link-url {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal-dark);
+    padding: 8px 16px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+}
+
+.auth-card__reset-link-url:hover {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+}

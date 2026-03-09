@@ -73,6 +73,10 @@ export default function Login() {
                     {loading ? <><span className="spinner-sm" /> Entrando...</> : 'Entrar'}
                 </button>
 
+                <p className="auth-card__forgot">
+                    <Link to="/forgot-password">Esqueceu sua senha?</Link>
+                </p>
+
                 <p className="auth-card__link">
                     Não tem conta? <Link to="/register">Criar Conta</Link>
                 </p>
