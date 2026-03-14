@@ -44,7 +44,7 @@ export default function TripDetail() {
                     <div className="result-header__inner">
                         <div className="result-header__left">
                             <button className="result-header__back" onClick={() => navigate(-1)}>←</button>
-                            <span className="result-header__brand">TRIPAI</span>
+                            <span className="result-header__brand">TripAI</span>
                         </div>
                     </div>
                 </header>
