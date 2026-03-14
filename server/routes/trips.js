@@ -23,7 +23,7 @@ router.post('/generate', async (req, res) => {
 
         const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
-        const prompt = `Você é um especialista em viagens. Gere um roteiro de viagem detalhado em português brasileiro.
+        const prompt = `Você é um especialista em viagens. Gere um roteiro de viagem com hospedagem e valores detalhado em português brasileiro.
 
 Gere um roteiro de ${days} dias para ${destination}.${budgetMin != null && budgetMax != null
                 ? ` Orçamento total estimado: de R$ ${budgetMin} a R$ ${budgetMax} (${budgetLabel || 'Moderado'}).`
